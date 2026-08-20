@@ -80,10 +80,50 @@ les trois systèmes et lit le JSON nativement.
 fait désactiver, et ne protège alors plus rien. La suite de tests couvre autant
 les cas « doit laisser passer » que les cas « doit intercepter ».
 
+## Comment le harness s'applique
+
+Trois couches, avec des mécanismes de propagation différents :
+
+| Couche | Emplacement installé | Se met à jour par |
+|---|---|---|
+| `CLAUDE.md` global | `~/.claude/CLAUDE.md` | `bootstrap` (copie) |
+| Réglages | `~/.claude/settings.json` | `bootstrap` (fusion) |
+| Plugin (skills + hooks) | `~/.claude/plugins/cache/fkkevin/harness/<version>/` | `claude plugin update` |
+
+Les trois sont de portée **utilisateur** : elles s'appliquent à tous les projets
+de la machine, y compris ceux créés plus tard.
+
+### Le plugin est mis en cache, pas lu en direct
+
+`claude plugin install` **copie** le plugin dans un cache indexé par numéro de
+version. Modifier un fichier dans ce dépôt ne change donc rien tant que le cache
+n'est pas rafraîchi — le contenu servi reste celui de la version installée.
+
+C'est la raison pour laquelle l'incrément de version n'est pas une formalité :
+c'est lui qui déclenche la reconstruction du cache.
+
+### Coût en contexte
+
+`claude plugin details harness` donne le coût réel. À la version 0.1.0 :
+
+- **~379 tokens** ajoutés à chaque session (les seules descriptions des skills)
+- le corps d'une skill n'est chargé qu'au moment où elle se déclenche
+- les **hooks coûtent zéro token** : ils s'exécutent dans le harness, hors du
+  contexte du modèle
+
+D'où la règle : ce qui peut être un hook doit être un hook, pas une consigne
+dans `CLAUDE.md`.
+
 ## Tests
 
 ```bash
 node tests/hooks.test.js
+```
+
+Contrôle du manifeste avant publication :
+
+```bash
+claude plugin validate .
 ```
 
 À lancer après toute modification d'un hook. Les cas « doit laisser passer » ne
