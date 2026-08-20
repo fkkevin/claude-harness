@@ -8,6 +8,9 @@ et les messages de commit restent en anglais.
 - Windows 11, shell principal **PowerShell 5.1** (`powershell.exe`).
   Pas de `&&`, `||`, ternaire `?:` ni `??` — utiliser `;` et `if ($?) { }`.
 - Git Bash est disponible via l'outil Bash pour les scripts POSIX.
+- **N'édite jamais un fichier avec `Get-Content` / `Set-Content`** : sous
+  PowerShell 5.1 le contenu UTF-8 est relu en ANSI et réécrit corrompu
+  (`Ã ` au lieu de `à`, `â€"` au lieu de `—`). Utilise l'outil Edit.
 - Projets dans `E:\Claude\Projets\`.
 - Compte GitHub : **fkkevin**. `gh` CLI n'est pas installé.
 
@@ -39,10 +42,23 @@ Les clés d'API, tokens et mots de passe vont dans `.env` (jamais commité) ou
 dans les variables d'environnement — jamais en dur dans le code, jamais dans
 un fichier de configuration versionné.
 
-<!--
-  À COMPLÉTER AVEC FABRICE :
-  - Stack technique par défaut (framework front, back, base de données)
-  - Gestionnaire de paquets (npm / pnpm / yarn)
-  - Commandes de test et de lint standard
-  - Conventions de nommage de branches et de commits
--->
+## Stack
+- **npm** exclusivement. Ne propose jamais pnpm, yarn ni bun : tous les projets
+  ont un `package-lock.json`, en introduire un autre casserait l'installation.
+- **TypeScript** par défaut, y compris pour un script jetable.
+- Front : **React + Vite + Tailwind**. Back : **Express**, validation par **Zod**.
+- Nouveau projet : monorepo **npm workspaces** avec `apps/web` et `apps/server`.
+
+## Vérifier un projet
+Lis les `scripts` du `package.json` avant de lancer quoi que ce soit — les
+commandes diffèrent d'un projet à l'autre et le linter n'est pas le même
+partout (`oxlint` ici, lint par workspace là). N'invente pas de commande.
+
+`typecheck` est le script le plus répandu et le plus utile. **`test` est
+généralement absent** : c'est un fait à constater, pas une anomalie à
+signaler à chaque fois.
+
+## Tests
+Quand une modification touche de la logique métier, un calcul ou du parsing,
+propose d'écrire un test et explique ce qu'il couvrirait. N'en ajoute pas
+sans accord, et ne bloque jamais une tâche sur leur absence.

@@ -25,6 +25,10 @@ Lis d'abord les scripts réellement déclarés :
 N'exécute que des commandes que tu as vues déclarées. Si aucune n'existe,
 dis-le et arrête-toi — ce n'est pas à toi de deviner un lanceur de tests.
 
+Sur ces projets, `typecheck` est presque toujours présent et `test` presque
+jamais. Une absence de script `test` n'est pas une erreur : signale-la une
+fois dans le tableau, sans en faire un avertissement.
+
 ## Interdits
 
 N'exécute jamais une commande qui modifie l'état du projet : pas
