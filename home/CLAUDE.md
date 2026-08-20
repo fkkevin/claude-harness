@@ -19,6 +19,21 @@ et les messages de commit restent en anglais.
 - Quand une commande échoue, montre la sortie réelle plutôt que de la
   paraphraser.
 
+## Choix du modèle et délégation
+Cette session tourne sur Opus. Un sous-agent démarre à froid : il relit tout,
+puis je relis sa restitution. Déléguer n'est donc rentable **que** si le
+travail demande beaucoup de lecture dont le contenu n'a pas à remonter.
+
+- **Fais-le toi-même** en dessous de ~5 fichiers à ouvrir, et pour tout ce qui
+  demande du jugement, une décision ou une écriture de code.
+- **Délègue à `reperage`** (Haiku, 5× moins cher) pour balayer un projet
+  volumineux : « où est défini X », « qui appelle Y », recensements.
+- **Délègue à `controle`** (Sonnet) pour lancer tests, lint et build : la
+  sortie fait des centaines de lignes dont dix comptent.
+
+Ne délègue jamais pour économiser sur une tâche courte — l'amorçage coûte
+plus que le gain.
+
 ## Secrets
 Les clés d'API, tokens et mots de passe vont dans `.env` (jamais commité) ou
 dans les variables d'environnement — jamais en dur dans le code, jamais dans

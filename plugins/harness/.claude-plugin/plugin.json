@@ -1,6 +1,6 @@
 {
   "name": "harness",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Harness personnel : conventions de travail, garde-fous git et savoir-faire transversaux à tous les projets",
   "author": {
     "name": "fkkevin"

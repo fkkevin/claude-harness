@@ -48,6 +48,9 @@ plugins/harness/
     reprise-de-projet/            Reconstituer l'état d'un projet dormant
     point-projets/                Tableau de bord git de tous les projets
     publier-harness/              Cycle complet de publication du harness
+  agents/                         Sous-agents à modèle et effort choisis
+    reperage.md                   Haiku — localiser dans un gros projet
+    controle.md                   Sonnet — lancer tests, lint et build
   hooks/                          Garde-fous exécutés par le harness
     garde-git.js                  Bloque les commandes git destructrices
     garde-secrets.js              Détecte les secrets écrits en dur
@@ -76,6 +79,13 @@ jamais bloquer le travail.
 **Node plutôt que shell.** Sur Windows, `bash` pointe souvent vers WSL, dont les
 chemins ne correspondent pas à ceux vus par Claude Code. Node est présent sur
 les trois systèmes et lit le JSON nativement.
+
+**Le modèle se choisit par agent, pas par requête.** Claude Code ne route pas
+automatiquement selon la complexité : le modèle d'une session est fixe. Le seul
+levier réel est la délégation vers un sous-agent dont le frontmatter fixe
+`model` et `effort`. Un sous-agent démarre à froid, donc déléguer une tâche
+courte coûte plus cher que la faire directement — l'arbitrage est dans le
+`CLAUDE.md`.
 
 **Les faux positifs comptent autant que les vrais.** Un garde-fou trop zélé se
 fait désactiver, et ne protège alors plus rien. La suite de tests couvre autant
