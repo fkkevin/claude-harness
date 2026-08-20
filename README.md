@@ -47,6 +47,7 @@ plugins/harness/
     decision-architecture/        Consigner un choix technique (ADR)
     reprise-de-projet/            Reconstituer l'état d'un projet dormant
     point-projets/                Tableau de bord git de tous les projets
+    enrichir-harness/             Faire entrer une règle dans le harness
     publier-harness/              Cycle complet de publication du harness
   agents/                         Sous-agents à modèle et effort choisis
     reperage.md                   Haiku — localiser dans un gros projet
