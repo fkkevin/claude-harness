@@ -1,0 +1,33 @@
+# Préférences globales
+
+## Langue
+Réponds en **français**. Le code, les noms de fichiers/variables, les commandes
+et les messages de commit restent en anglais.
+
+## Environnement
+- Windows 11, shell principal **PowerShell 5.1** (`powershell.exe`).
+  Pas de `&&`, `||`, ternaire `?:` ni `??` — utiliser `;` et `if ($?) { }`.
+- Git Bash est disponible via l'outil Bash pour les scripts POSIX.
+- Projets dans `E:\Claude\Projets\`.
+- Compte GitHub : **fkkevin**. `gh` CLI n'est pas installé.
+
+## Manière de travailler
+- Avant de proposer une bibliothèque ou un pattern, **vérifie dans le projet**
+  ce qui est déjà utilisé. Ne pas introduire de nouvelle dépendance sans le dire.
+- Ne crée pas de fichiers `.md` de résumé, de rapport ou de bilan sauf demande
+  explicite. Les explications vont dans la réponse, pas dans des fichiers.
+- Quand une commande échoue, montre la sortie réelle plutôt que de la
+  paraphraser.
+
+## Secrets
+Les clés d'API, tokens et mots de passe vont dans `.env` (jamais commité) ou
+dans les variables d'environnement — jamais en dur dans le code, jamais dans
+un fichier de configuration versionné.
+
+<!--
+  À COMPLÉTER AVEC FABRICE :
+  - Stack technique par défaut (framework front, back, base de données)
+  - Gestionnaire de paquets (npm / pnpm / yarn)
+  - Commandes de test et de lint standard
+  - Conventions de nommage de branches et de commits
+-->

@@ -1,0 +1,18 @@
+{
+  "name": "fkkevin",
+  "description": "Marketplace personnel de Fabrice — harness Claude Code portable entre appareils",
+  "owner": {
+    "name": "fkkevin"
+  },
+  "plugins": [
+    {
+      "name": "harness",
+      "description": "Harness personnel : conventions, garde-fous et savoir-faire transversaux à tous les projets",
+      "version": "0.1.0",
+      "source": "./plugins/harness",
+      "author": {
+        "name": "fkkevin"
+      }
+    }
+  ]
+}

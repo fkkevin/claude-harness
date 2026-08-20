@@ -1,0 +1,11 @@
+# Fins de ligne normalisees en LF dans le depot.
+# Sans cela, git convertit bootstrap.sh en CRLF sous Windows et le script
+# devient inexecutable sous macOS/Linux : "bad interpreter: /usr/bin/env bash^M".
+* text=auto eol=lf
+
+# PowerShell reste en CRLF, sa convention native.
+*.ps1 text eol=crlf
+
+# Le shebang et les hooks doivent imperativement rester en LF.
+*.sh  text eol=lf
+*.js  text eol=lf
