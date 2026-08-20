@@ -12,7 +12,7 @@ et les messages de commit restent en anglais.
   PowerShell 5.1 le contenu UTF-8 est relu en ANSI et réécrit corrompu
   (`Ã ` au lieu de `à`, `â€"` au lieu de `—`). Utilise l'outil Edit.
 - Projets dans `E:\Claude\Projets\`.
-- Compte GitHub : **fkkevin**. `gh` CLI n'est pas installé.
+- Compte GitHub : **fkkevin**. `gh` CLI installé et authentifié.
 
 ## Manière de travailler
 - Avant de proposer une bibliothèque ou un pattern, **vérifie dans le projet**
