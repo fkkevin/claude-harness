@@ -47,6 +47,7 @@ plugins/harness/
     decision-architecture/        Consigner un choix technique (ADR)
     reprise-de-projet/            Reconstituer l'état d'un projet dormant
     point-projets/                Tableau de bord git de tous les projets
+    publier-harness/              Cycle complet de publication du harness
   hooks/                          Garde-fous exécutés par le harness
     garde-git.js                  Bloque les commandes git destructrices
     garde-secrets.js              Détecte les secrets écrits en dur
